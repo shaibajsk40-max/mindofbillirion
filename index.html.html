@@ -1,0 +1,1521 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mind of Billionaire | Digital Learning & Affiliate Ecosystem by Mahidul Islam</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Cinzel for luxury display headers & Plus Jakarta Sans / Inter for crisp modern UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome for crisp luxury icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Cinzel', 'serif'],
+          },
+          colors: {
+            obsidian: '#05070D',
+            midnight: '#0A0F1D',
+            royal: '#1E3A8A',
+            gold: {
+              300: '#FDE68A',
+              400: '#FBBF24',
+              500: '#F59E0B',
+              600: '#D97706',
+            }
+          },
+          animation: {
+            'float': 'float 6s ease-in-out infinite',
+            'pulse-slow': 'pulse 5s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+            'shimmer': 'shimmer 2.5s linear infinite',
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px)' },
+              '50%': { transform: 'translateY(-14px)' },
+            },
+            shimmer: {
+              '0%': { backgroundPosition: '-200% 0' },
+              '100%': { backgroundPosition: '200% 0' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Custom Luxury Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #05070D;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #F59E0B, #B45309);
+      border-radius: 9999px;
+    }
+
+    /* Glassmorphism Utilities */
+    .glass-card {
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(251, 191, 36, 0.16);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
+    }
+
+    .glass-card-hover {
+      transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card-hover:hover {
+      transform: translateY(-8px);
+      border-color: rgba(251, 191, 36, 0.55);
+      box-shadow: 0 24px 60px rgba(245, 158, 11, 0.16), 0 0 25px rgba(30, 58, 138, 0.25);
+    }
+
+    /* Gold Metallic Gradient Text */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #FEF08A 0%, #F59E0B 45%, #D97706 80%, #FDE047 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Shimmering Gold Button */
+    .btn-gold {
+      background: linear-gradient(110deg, #D97706 0%, #FBBF24 45%, #FEF08A 50%, #F59E0B 55%, #B45309 100%);
+      background-size: 200% 100%;
+      color: #05070D;
+      font-weight: 700;
+      transition: all 0.35s ease;
+      box-shadow: 0 10px 30px -5px rgba(245, 158, 11, 0.45);
+    }
+    .btn-gold:hover {
+      animation: shimmer 1.8s linear infinite;
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 15px 35px -5px rgba(251, 191, 36, 0.65);
+    }
+
+    /* Scroll Reveal Animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: all 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Custom Range Slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 9999px;
+      background: linear-gradient(90deg, #1E3A8A, #F59E0B);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 22px;
+      width: 22px;
+      border-radius: 50%;
+      background: #FBBF24;
+      border: 3px solid #05070D;
+      margin-top: -7px;
+      box-shadow: 0 0 15px rgba(251, 191, 36, 0.9);
+      transition: transform 0.2s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.2);
+    }
+
+    /* Background Grid Overlay */
+    .luxury-grid {
+      background-size: 48px 48px;
+      background-image: 
+        linear-gradient(to right, rgba(251, 191, 36, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 58, 138, 0.06) 1px, transparent 1px);
+    }
+  </style>
+</head>
+
+<body class="bg-obsidian text-slate-100 font-sans antialiased selection:bg-amber-400 selection:text-obsidian overflow-x-hidden luxury-grid">
+
+  <!-- Toast Notification Container (Replaces alert) -->
+  <div id="toastContainer" class="fixed bottom-6 right-6 z-[100] flex flex-col gap-3 pointer-events-none"></div>
+
+  <!-- Ambient Background Glow Orbs -->
+  <div class="fixed top-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-900/25 rounded-full blur-[140px] pointer-events-none z-0"></div>
+  <div class="fixed bottom-[-10%] right-[-10%] w-[520px] h-[520px] bg-amber-600/15 rounded-full blur-[150px] pointer-events-none z-0"></div>
+
+  <!-- STICKY GLASS NAVIGATION BAR -->
+  <header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300 border-b border-transparent">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand Logo -->
+        <a href="#" class="flex items-center gap-3 group">
+          <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 p-[1.5px] shadow-lg shadow-amber-500/20 group-hover:rotate-6 transition-transform">
+            <div class="w-full h-full bg-obsidian rounded-[10px] flex items-center justify-center">
+              <i class="fa-solid fa-crown text-amber-400 text-lg"></i>
+            </div>
+          </div>
+          <div>
+            <span class="font-display font-bold text-lg sm:text-xl tracking-wider text-gold-gradient block leading-none">
+              MIND OF BILLIONAIRE
+            </span>
+            <span class="text-[10px] uppercase tracking-[0.25em] text-slate-400 font-medium">
+              Elite Affiliate Ecosystem
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-300">
+          <a href="#home" class="hover:text-amber-400 transition-colors">Home</a>
+          <a href="#packages" class="hover:text-amber-400 transition-colors">Packages</a>
+          <a href="#calculator" class="hover:text-amber-400 transition-colors">Income Calculator</a>
+          <a href="#founder" class="hover:text-amber-400 transition-colors">Founder</a>
+          <a href="#leaderboard" class="hover:text-amber-400 transition-colors">Top Earners</a>
+          <a href="#faq" class="hover:text-amber-400 transition-colors">FAQ</a>
+        </nav>
+
+        <!-- Auth Action Buttons -->
+        <div class="hidden sm:flex items-center gap-3">
+          <button onclick="openAuthModal('login')" class="px-5 py-2.5 rounded-xl text-sm font-semibold text-amber-300 border border-amber-500/30 hover:bg-amber-500/10 transition-all">
+            Member Login
+          </button>
+          <button onclick="openAuthModal('register')" class="btn-gold px-5 py-2.5 rounded-xl text-sm flex items-center gap-2">
+            <span>Join Empire</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobileMenuBtn" class="lg:hidden p-2.5 rounded-xl glass-card text-amber-400 hover:bg-amber-500/10" aria-label="Toggle Menu">
+          <i class="fa-solid fa-bars text-xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Drawer -->
+    <div id="mobileMenu" class="hidden lg:hidden glass-card border-t border-amber-500/20 px-6 py-6 space-y-4">
+      <div class="flex flex-col space-y-3 text-base font-medium text-slate-200">
+        <a href="#home" onclick="closeMobileMenu()" class="hover:text-amber-400 py-1">Home</a>
+        <a href="#packages" onclick="closeMobileMenu()" class="hover:text-amber-400 py-1">Courses & Packages</a>
+        <a href="#calculator" onclick="closeMobileMenu()" class="hover:text-amber-400 py-1">Earnings Calculator</a>
+        <a href="#founder" onclick="closeMobileMenu()" class="hover:text-amber-400 py-1">Founder Mahidul Islam</a>
+        <a href="#leaderboard" onclick="closeMobileMenu()" class="hover:text-amber-400 py-1">Success Leaderboard</a>
+        <a href="#faq" onclick="closeMobileMenu()" class="hover:text-amber-400 py-1">FAQ</a>
+      </div>
+      <div class="pt-4 border-t border-slate-800 grid grid-cols-2 gap-3">
+        <button onclick="closeMobileMenu(); openAuthModal('login')" class="py-3 rounded-xl text-sm font-semibold text-amber-300 border border-amber-500/30">
+          Login
+        </button>
+        <button onclick="closeMobileMenu(); openAuthModal('register')" class="btn-gold py-3 rounded-xl text-sm">
+          Enroll Now
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION WITH INTERACTIVE GEOMETRIC PARTICLE CANVAS -->
+  <section id="home" class="relative min-h-screen flex items-center pt-28 pb-20 overflow-hidden">
+    <!-- Interactive Canvas -->
+    <canvas id="heroCanvas" class="absolute inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content Column -->
+        <div class="lg:col-span-7 space-y-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full glass-card border-amber-400/30 text-xs sm:text-sm font-medium text-amber-300 shadow-lg">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-ping"></span>
+            <span>India's Premier High-Ticket Digital & Affiliate Academy</span>
+          </div>
+
+          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+            Awaken The <br class="hidden sm:inline" />
+            <span class="text-gold-gradient">Mind of Billionaire</span> <br />
+            Inside You
+          </h1>
+
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+            Founded by visionary digital entrepreneur <strong class="text-amber-300 font-semibold">Mahidul Islam</strong>, Mind of Billionaire empowers ambitious individuals to master high-income digital skills and earn up to <span class="text-white font-semibold underline decoration-amber-400/70">80% direct affiliate commissions</span>.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+            <a href="#packages" class="btn-gold w-full sm:w-auto px-8 py-4 rounded-2xl text-base flex items-center justify-center gap-3">
+              <i class="fa-solid fa-gem"></i>
+              <span>Explore Luxury Packages</span>
+            </a>
+            <a href="#calculator" class="w-full sm:w-auto px-8 py-4 rounded-2xl text-base font-semibold glass-card hover:border-amber-400/50 text-white flex items-center justify-center gap-3 transition-all">
+              <i class="fa-solid fa-calculator text-amber-400"></i>
+              <span>Calculate Your Income</span>
+            </a>
+          </div>
+
+          <!-- Trust Badges -->
+          <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-slate-400">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-shield-halved text-amber-400"></i>
+              <span>100% Legal & Skill-Based</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-bolt text-amber-400"></i>
+              <span>Same-Day Bank Payouts</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-certificate text-amber-400"></i>
+              <span>ISO Certified Training</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Interactive 3D-Style Floating Dashboard Card -->
+        <div class="lg:col-span-5">
+          <div class="relative animate-float">
+            <!-- Outer Glow Ring -->
+            <div class="absolute -inset-1 bg-gradient-to-r from-amber-500 via-blue-600 to-amber-400 rounded-3xl blur-xl opacity-35"></div>
+            
+            <div class="relative glass-card rounded-3xl p-6 sm:p-8 border border-amber-400/30 space-y-6">
+              <!-- Card Header -->
+              <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-200 flex items-center justify-center text-obsidian font-bold">
+                    <i class="fa-solid fa-chart-line"></i>
+                  </div>
+                  <div>
+                    <p class="text-xs text-slate-400">Live Affiliate Portal</p>
+                    <p class="text-sm font-bold text-white">Billionaire Club Dashboard</p>
+                  </div>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                  ● Active Payouts
+                </span>
+              </div>
+
+              <!-- Simulated Earnings Display -->
+              <div class="bg-obsidian/80 rounded-2xl p-5 border border-amber-500/20">
+                <div class="flex justify-between items-center mb-1">
+                  <span class="text-xs text-slate-400 uppercase tracking-wider">Total Community Payouts</span>
+                  <span class="text-xs text-emerald-400 font-semibold">+248% YoY</span>
+                </div>
+                <div class="text-3xl sm:text-4xl font-extrabold text-gold-gradient font-mono">
+                  ₹14,85,92,400+
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-3 pt-3 border-t border-slate-800/80">
+                  <div>
+                    <p class="text-[11px] text-slate-400">Direct Commission</p>
+                    <p class="text-base font-bold text-white">Up to 80%</p>
+                  </div>
+                  <div>
+                    <p class="text-[11px] text-slate-400">Passive Override</p>
+                    <p class="text-base font-bold text-amber-400">10% – 15%</p>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Recent Live Payout Ticker -->
+              <div class="space-y-3">
+                <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                  <i class="fa-solid fa-fire text-amber-400"></i> Recent Member Withdrawals
+                </p>
+                <div id="liveTickerBox" class="bg-slate-900/70 rounded-xl p-3.5 border border-slate-800 flex items-center justify-between transition-all duration-500">
+                  <div class="flex items-center gap-3">
+                    <div class="w-9 h-9 rounded-full bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-300 font-bold text-xs" id="tickerAvatar">
+                      AK
+                    </div>
+                    <div>
+                      <p class="text-sm font-semibold text-white" id="tickerName">Aarav Sharma (Delhi)</p>
+                      <p class="text-[11px] text-slate-400" id="tickerPackage">Diamond Club Commission</p>
+                    </div>
+                  </div>
+                  <span class="text-sm font-bold text-emerald-400" id="tickerAmount">+₹12,000</span>
+                </div>
+              </div>
+
+              <button onclick="openAuthModal('register')" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-900 to-indigo-900 hover:from-blue-800 hover:to-indigo-800 border border-blue-500/40 text-sm font-semibold text-white transition-all flex items-center justify-center gap-2">
+                <span>Activate Your Affiliate Link Today</span>
+                <i class="fa-solid fa-sparkles text-amber-400"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ANIMATED STATS COUNTER BAR -->
+  <section class="relative z-10 py-12 border-y border-amber-500/15 bg-midnight/70 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-8 text-center">
+        <div class="reveal">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gold-gradient font-display">
+            <span class="counter" data-target="65000">0</span>+
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 uppercase tracking-wider">Active Students</p>
+        </div>
+        <div class="reveal">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gold-gradient font-display">
+            ₹<span class="counter" data-target="14">0</span>Cr+
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 uppercase tracking-wider">Commissions Paid</p>
+        </div>
+        <div class="reveal">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gold-gradient font-display">
+            <span class="counter" data-target="45">0</span>+
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 uppercase tracking-wider">High-Income Courses</p>
+        </div>
+        <div class="reveal">
+          <div class="text-3xl sm:text-4xl font-extrabold text-gold-gradient font-display">
+            <span class="counter" data-target="1200">0</span>+
+          </div>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1 uppercase tracking-wider">Lakhpati Achievers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS (3-STEP BLUEPRINT) -->
+  <section class="relative z-10 py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400">The Billionaire Blueprint</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">
+          How <span class="text-gold-gradient">Mind of Billionaire</span> Works
+        </h2>
+        <p class="text-slate-400 mt-4 text-sm sm:text-base">
+          A proven 3-step digital ecosystem engineered to transform complete beginners into high-earning digital entrepreneurs.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Step 1 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-8 relative reveal">
+          <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-amber-400 text-2xl mb-6">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <span class="absolute top-8 right-8 font-display text-5xl font-extrabold text-white/5">01</span>
+          <h3 class="text-xl font-bold text-white mb-3">1. Master High-Demand Skills</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Enroll in your chosen luxury tier and gain instant lifetime access to step-by-step video mastery in Digital Marketing, Meta Ads, Sales Psychology, AI Automation, and Personal Branding.
+          </p>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-8 relative reveal">
+          <div class="w-14 h-14 rounded-2xl bg-blue-500/15 border border-blue-400/30 flex items-center justify-center text-blue-400 text-2xl mb-6">
+            <i class="fa-solid fa-share-nodes"></i>
+          </div>
+          <span class="absolute top-8 right-8 font-display text-5xl font-extrabold text-white/5">02</span>
+          <h3 class="text-xl font-bold text-white mb-3">2. Promote With Proven Funnels</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Use our done-for-you high-converting social media templates, attraction marketing scripts, and weekly live mentorship led by Mahidul Islam to recommend our education ecosystem.
+          </p>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-8 relative reveal">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 text-2xl mb-6">
+            <i class="fa-solid fa-wallet"></i>
+          </div>
+          <span class="absolute top-8 right-8 font-display text-5xl font-extrabold text-white/5">03</span>
+          <h3 class="text-xl font-bold text-white mb-3">3. Earn Same-Day Commissions</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Receive up to 80% direct commission + passive team overrides credited straight to your Indian bank account via IMPS/NEFT on the very same day.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUXURY PACKAGES / COURSE TIERS SECTION -->
+  <section id="packages" class="relative z-10 py-24 bg-midnight/50 border-y border-amber-500/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400">Choose Your Empire Tier</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">
+          Elite Learning & <span class="text-gold-gradient">Affiliate Packages</span>
+        </h2>
+        <p class="text-slate-400 mt-4 text-sm sm:text-base">
+          One-time investment. Lifetime course access, live weekly mentorship, and instant affiliate partner rights.
+        </p>
+      </div>
+
+      <!-- 4 Tiers Grid -->
+      <div class="grid md:grid-cols-2 xl:grid-cols-4 gap-7 items-stretch">
+        
+        <!-- Tier 1: BRONZE -->
+        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between reveal border-amber-700/30">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-900/40 text-amber-300 border border-amber-700/40">
+                STARTER TIER
+              </span>
+              <i class="fa-solid fa-medal text-amber-600 text-xl"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">Bronze Starter</h3>
+            <p class="text-xs text-slate-400 mt-1">Foundation of Digital Entrepreneurship</p>
+            
+            <div class="my-6 pb-6 border-b border-slate-800">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-white">₹1,499</span>
+                <span class="text-xs text-slate-400 line-through">₹2,999</span>
+              </div>
+              <p class="text-xs text-emerald-400 font-semibold mt-1">Direct Commission: ₹1,050 / sale</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-300 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>Instagram Growth & Reels Mastery</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>Canva Graphic Designing Pro</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>Affiliate Marketing Fundamentals</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>Official Affiliate Dashboard Access</span>
+              </li>
+              <li class="flex items-start gap-2.5 text-slate-500">
+                <i class="fa-solid fa-xmark mt-1"></i>
+                <span>Passive Team Override Bonus</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="selectPackage('Bronze Starter', 1499)" class="w-full py-3.5 rounded-xl border border-amber-500/40 text-amber-300 hover:bg-amber-500 hover:text-obsidian font-bold text-sm transition-all">
+            Enroll in Bronze
+          </button>
+        </div>
+
+        <!-- Tier 2: SILVER -->
+        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between reveal border-slate-400/30">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-slate-700/50 text-slate-200 border border-slate-500/40">
+                GROWTH TIER
+              </span>
+              <i class="fa-solid fa-shield-halved text-slate-300 text-xl"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">Silver Accelerator</h3>
+            <p class="text-xs text-slate-400 mt-1">High-Converting Organic & Lead Systems</p>
+            
+            <div class="my-6 pb-6 border-b border-slate-800">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-white">₹3,499</span>
+                <span class="text-xs text-slate-400 line-through">₹6,999</span>
+              </div>
+              <p class="text-xs text-emerald-400 font-semibold mt-1">Direct Commission: ₹2,500 + ₹300 Passive</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-300 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span><strong>Everything in Bronze</strong> Included</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>Organic Lead Generation Secrets</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>High-Ticket Communication & Closing</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>YouTube Automation & Monetization</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>Weekly Live Q&A With Top Leaders</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="selectPackage('Silver Accelerator', 3499)" class="w-full py-3.5 rounded-xl border border-slate-400/50 text-white hover:bg-white hover:text-obsidian font-bold text-sm transition-all">
+            Enroll in Silver
+          </button>
+        </div>
+
+        <!-- Tier 3: GOLD (MOST POPULAR) -->
+        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between reveal border-2 border-amber-400 relative shadow-2xl shadow-amber-500/20">
+          <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-amber-500 to-yellow-300 text-obsidian text-[11px] font-extrabold uppercase tracking-wider shadow-lg">
+            Most Popular Choice
+          </div>
+
+          <div>
+            <div class="flex items-center justify-between mb-4 mt-1">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40">
+                PRO ENTREPRENEUR
+              </span>
+              <i class="fa-solid fa-trophy text-amber-400 text-xl"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-gold-gradient">Gold Empire</h3>
+            <p class="text-xs text-slate-300 mt-1">Paid Ads, Funnels & Brand Domination</p>
+            
+            <div class="my-6 pb-6 border-b border-amber-500/20">
+              <div class="flex items-baseline gap-1">
+                <span class="text-4xl font-extrabold text-gold-gradient">₹6,999</span>
+                <span class="text-xs text-slate-400 line-through">₹14,999</span>
+              </div>
+              <p class="text-xs text-emerald-400 font-semibold mt-1">Direct Commission: ₹5,200 + ₹700 Passive</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-200 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span><strong>Bronze + Silver</strong> Full Access</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>Facebook & Instagram Ads Mastery</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>AI Content & ChatGPT Prompt Engineering</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>Personal Branding & Authority Building</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 mt-1"></i>
+                <span>National Retreat Qualification Eligibility</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="selectPackage('Gold Empire', 6999)" class="btn-gold w-full py-3.5 rounded-xl text-sm">
+            Enroll in Gold Empire
+          </button>
+        </div>
+
+        <!-- Tier 4: DIAMOND / BILLIONAIRE CLUB -->
+        <div class="glass-card glass-card-hover rounded-3xl p-7 flex flex-col justify-between reveal border border-blue-400/50 bg-gradient-to-b from-blue-950/50 to-slate-950/80">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-full text-xs font-bold bg-blue-500/20 text-blue-300 border border-blue-400/40">
+                VIP INNER CIRCLE
+              </span>
+              <i class="fa-solid fa-gem text-cyan-300 text-xl animate-pulse"></i>
+            </div>
+            <h3 class="font-display text-2xl font-bold text-white">Billionaire Club</h3>
+            <p class="text-xs text-blue-200/80 mt-1">Direct Mentorship With Mahidul Islam</p>
+            
+            <div class="my-6 pb-6 border-b border-blue-500/20">
+              <div class="flex items-baseline gap-1">
+                <span class="text-3xl font-extrabold text-white">₹14,999</span>
+                <span class="text-xs text-slate-400 line-through">₹29,999</span>
+              </div>
+              <p class="text-xs text-emerald-400 font-semibold mt-1">Direct Commission: ₹12,000 + ₹1,500 Passive</p>
+            </div>
+
+            <ul class="space-y-3 text-sm text-slate-200 mb-8">
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-crown text-amber-400 mt-1"></i>
+                <span><strong>All 45+ Courses</strong> Unlocked Forever</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-crown text-amber-400 mt-1"></i>
+                <span>Direct Inner-Circle Mentorship by Mahidul Islam</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-crown text-amber-400 mt-1"></i>
+                <span>Stock Market, Crypto & Wealth Management</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-crown text-amber-400 mt-1"></i>
+                <span>Agency Scaling & Freelancing Blueprint</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <i class="fa-solid fa-crown text-amber-400 mt-1"></i>
+                <span>International Dubai/Goa Tour Fast-Track</span>
+              </li>
+            </ul>
+          </div>
+
+          <button onclick="selectPackage('Diamond Billionaire Club', 14999)" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-amber-500 hover:opacity-95 text-white font-bold text-sm shadow-lg shadow-blue-600/30 transition-all">
+            Join Billionaire Club
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- INTERACTIVE EARNINGS & COMMISSION CALCULATOR -->
+  <section id="calculator" class="relative z-10 py-24">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400">Transparent Income Simulator</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">
+          Calculate Your <span class="text-gold-gradient">Affiliate Potential</span>
+        </h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          Select your package tier and adjust your weekly sales to see how fast your income scales.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-3xl p-6 sm:p-10 border border-amber-400/25 reveal">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          
+          <!-- Controls -->
+          <div class="lg:col-span-7 space-y-8">
+            <!-- Package Selector Pills -->
+            <div>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                1. Select Your Affiliate Package
+              </label>
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3" id="calcTierButtons">
+                <button type="button" data-tier="bronze" data-direct="1050" data-passive="0" class="calc-tier-btn py-3 px-3 rounded-xl border border-slate-700 bg-slate-900/70 text-xs sm:text-sm font-semibold text-slate-300 transition-all">
+                  Bronze (₹1,050)
+                </button>
+                <button type="button" data-tier="silver" data-direct="2500" data-passive="300" class="calc-tier-btn py-3 px-3 rounded-xl border border-slate-700 bg-slate-900/70 text-xs sm:text-sm font-semibold text-slate-300 transition-all">
+                  Silver (₹2,500)
+                </button>
+                <button type="button" data-tier="gold" data-direct="5200" data-passive="700" class="calc-tier-btn active py-3 px-3 rounded-xl border-2 border-amber-400 bg-amber-500/20 text-xs sm:text-sm font-bold text-amber-300 transition-all">
+                  Gold (₹5,200)
+                </button>
+                <button type="button" data-tier="diamond" data-direct="12000" data-passive="1500" class="calc-tier-btn py-3 px-3 rounded-xl border border-slate-700 bg-slate-900/70 text-xs sm:text-sm font-semibold text-slate-300 transition-all">
+                  Diamond (₹12k)
+                </button>
+              </div>
+            </div>
+
+            <!-- Slider 1: Direct Sales Per Week -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="salesSlider" class="text-sm font-semibold text-white">
+                  2. Direct Referrals Per Week
+                </label>
+                <span class="px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 font-bold text-sm" id="salesCountDisplay">
+                  4 Sales / Week
+                </span>
+              </div>
+              <input type="range" id="salesSlider" min="1" max="25" value="4" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>1 Sale (Part-time)</span>
+                <span>12 Sales (Consistent)</span>
+                <span>25 Sales (Pro Leader)</span>
+              </div>
+            </div>
+
+            <!-- Slider 2: Team Passive Sales Per Week -->
+            <div>
+              <div class="flex justify-between items-center mb-2">
+                <label for="teamSlider" class="text-sm font-semibold text-white">
+                  3. Team Override Sales Per Week
+                </label>
+                <span class="px-3 py-1 rounded-lg bg-blue-500/20 text-blue-300 font-bold text-sm" id="teamCountDisplay">
+                  6 Team Sales / Week
+                </span>
+              </div>
+              <input type="range" id="teamSlider" min="0" max="40" value="6" class="w-full" />
+              <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+                <span>0 (Solo)</span>
+                <span>20 (Growing Team)</span>
+                <span>40 (Empire Network)</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results Box -->
+          <div class="lg:col-span-5 bg-obsidian/90 rounded-3xl p-7 border border-amber-400/30 space-y-6 relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl"></div>
+            
+            <div>
+              <p class="text-xs uppercase tracking-widest text-slate-400">Estimated Monthly Earnings</p>
+              <div class="text-4xl sm:text-5xl font-extrabold text-gold-gradient mt-2 font-mono" id="monthlyIncomeResult">
+                ₹1,00,000
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800">
+              <div>
+                <p class="text-xs text-slate-400">Weekly Payout</p>
+                <p class="text-lg font-bold text-white mt-0.5" id="weeklyIncomeResult">₹25,000</p>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400">Yearly Projection</p>
+                <p class="text-lg font-bold text-emerald-400 mt-0.5" id="yearlyIncomeResult">₹12,00,000</p>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-200/90 leading-relaxed">
+              <i class="fa-solid fa-circle-info text-amber-400 mr-1"></i>
+              Commissions are transferred directly to your bank account every evening with zero hidden deductions.
+            </div>
+
+            <button onclick="openAuthModal('register')" class="btn-gold w-full py-3.5 rounded-xl text-sm">
+              Start Earning This Now
+            </button>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUNDER SPOTLIGHT: MAHIDUL ISLAM -->
+  <section id="founder" class="relative z-10 py-24 bg-midnight/60 border-y border-amber-500/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Portrait Showcase -->
+        <div class="lg:col-span-5 reveal">
+          <div class="relative max-w-md mx-auto">
+            <!-- Decorative Gold Frame -->
+            <div class="absolute -inset-3 rounded-3xl border border-amber-400/30 rotate-3"></div>
+            <div class="absolute -inset-3 rounded-3xl border border-blue-500/30 -rotate-2"></div>
+            
+            <div class="relative rounded-3xl overflow-hidden glass-card border-2 border-amber-400/50 shadow-2xl">
+              <img 
+                src="https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=800&q=80" 
+                onerror="this.src='https://placehold.co/600x720/0A0F1D/FBBF24?text=Mahidul+Islam+-+Founder'"
+                alt="Mahidul Islam - Founder of Mind of Billionaire" 
+                class="w-full h-[460px] object-cover object-top"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
+              <div class="absolute bottom-0 inset-x-0 p-6">
+                <span class="px-3 py-1 rounded-full bg-amber-400 text-obsidian text-xs font-extrabold uppercase tracking-wider">
+                  Founder & CEO
+                </span>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold text-white mt-2">
+                  Mahidul Islam
+                </h3>
+                <p class="text-xs text-amber-300 tracking-wide">
+                  Visionary Entrepreneur • Digital Mentor • Wealth Strategist
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Founder Story & Vision -->
+        <div class="lg:col-span-7 space-y-6 reveal">
+          <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400">Leadership & Vision</span>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold leading-tight">
+            Building India's Largest Generation of <span class="text-gold-gradient">Self-Made Digital Leaders</span>
+          </h2>
+          
+          <p class="text-slate-300 text-base leading-relaxed">
+            <strong class="text-white">Mahidul Islam</strong> founded <strong class="text-amber-300">Mind of Billionaire</strong> with a singular mission: to bridge the gap between traditional education and real-world digital wealth creation. Starting from humble beginnings, Mahidul mastered performance marketing, high-ticket sales psychology, and affiliate ecosystems.
+          </p>
+
+          <p class="text-slate-400 text-sm sm:text-base leading-relaxed">
+            Today, his structured mentorship has empowered over 65,000+ students, homemakers, and working professionals across India to achieve true financial independence from their smartphones.
+          </p>
+
+          <!-- Quote Box -->
+          <blockquote class="glass-card rounded-2xl p-6 border-l-4 border-amber-400 italic text-slate-200 text-sm sm:text-base">
+            "Success isn't reserved for the privileged few—it belongs to anyone willing to upgrade their mindset, master high-income digital skills, and execute relentlessly."
+            <footer class="not-italic font-bold text-amber-400 text-xs mt-3 uppercase tracking-wider">
+              — Mahidul Islam, Founder of Mind of Billionaire
+            </footer>
+          </blockquote>
+
+          <!-- Achievements Row -->
+          <div class="grid grid-cols-3 gap-4 pt-2">
+            <div class="glass-card rounded-2xl p-4 text-center">
+              <i class="fa-solid fa-award text-amber-400 text-xl mb-1"></i>
+              <p class="text-sm font-bold text-white">7+ Years</p>
+              <p class="text-[11px] text-slate-400">Digital Mastery</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 text-center">
+              <i class="fa-solid fa-microphone-lines text-amber-400 text-xl mb-1"></i>
+              <p class="text-sm font-bold text-white">150+ Events</p>
+              <p class="text-[11px] text-slate-400">Live Bootcamps</p>
+            </div>
+            <div class="glass-card rounded-2xl p-4 text-center">
+              <i class="fa-solid fa-users-rays text-amber-400 text-xl mb-1"></i>
+              <p class="text-sm font-bold text-white">65,000+</p>
+              <p class="text-[11px] text-slate-400">Lives Impacted</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- STUDENT SUCCESS & LEADERBOARD SHOWCASE -->
+  <section id="leaderboard" class="relative z-10 py-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400">Hall of Fame</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">
+          Top Billionaire <span class="text-gold-gradient">Club Achievers</span>
+        </h2>
+        <p class="text-slate-400 mt-3 text-sm sm:text-base">
+          Real students, verified earnings, and life-changing transformations inside our ecosystem.
+        </p>
+      </div>
+
+      <!-- Top 3 Leaderboard Podium Cards -->
+      <div class="grid md:grid-cols-3 gap-8 mb-12">
+        <!-- Rank 2 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-7 text-center order-2 md:order-1 reveal">
+          <div class="w-10 h-10 rounded-full bg-slate-300 text-obsidian font-extrabold flex items-center justify-center mx-auto mb-4 text-sm">
+            #2
+          </div>
+          <img 
+            src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=300&q=80"
+            onerror="this.src='https://placehold.co/150x150/1E293B/FBBF24?text=Priya+S'"
+            alt="Priya Singh" 
+            class="w-20 h-20 rounded-full object-cover mx-auto border-2 border-slate-300 mb-4"
+          />
+          <h4 class="text-lg font-bold text-white">Priya Singh</h4>
+          <p class="text-xs text-slate-400">Jaipur, Rajasthan • Gold Tier</p>
+          <div class="mt-4 py-2.5 px-4 rounded-xl bg-slate-900/90 border border-slate-700">
+            <span class="text-xs text-slate-400 block">Total Verified Earnings</span>
+            <span class="text-xl font-extrabold text-amber-300">₹18,45,000+</span>
+          </div>
+          <p class="text-xs text-slate-300 mt-4 italic">
+            "From a college student struggling for pocket money to gifting my parents a car in 9 months!"
+          </p>
+        </div>
+
+        <!-- Rank 1 (Champion) -->
+        <div class="glass-card glass-card-hover rounded-3xl p-8 text-center border-2 border-amber-400 order-1 md:order-2 md:-translate-y-4 shadow-2xl shadow-amber-500/20 reveal">
+          <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-400 text-obsidian font-extrabold text-xs mb-4">
+            <i class="fa-solid fa-crown"></i> #1 TOP EARNER
+          </div>
+          <img 
+            src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=300&q=80"
+            onerror="this.src='https://placehold.co/150x150/1E293B/FBBF24?text=Rohan+V'"
+            alt="Rohan Verma" 
+            class="w-24 h-24 rounded-full object-cover mx-auto border-4 border-amber-400 mb-4 shadow-lg shadow-amber-500/30"
+          />
+          <h4 class="text-xl font-bold text-white">Rohan Verma</h4>
+          <p class="text-xs text-amber-300">Mumbai, Maharashtra • Billionaire Club</p>
+          <div class="mt-4 py-3 px-4 rounded-xl bg-amber-500/15 border border-amber-400/40">
+            <span class="text-xs text-amber-200 block">Total Verified Earnings</span>
+            <span class="text-2xl font-extrabold text-gold-gradient">₹34,90,000+</span>
+          </div>
+          <p class="text-xs text-slate-200 mt-4 italic">
+            "Mahidul Sir's funnel blueprint completely changed my life. Best decision I ever made!"
+          </p>
+        </div>
+
+        <!-- Rank 3 -->
+        <div class="glass-card glass-card-hover rounded-3xl p-7 text-center order-3 reveal">
+          <div class="w-10 h-10 rounded-full bg-amber-700 text-white font-extrabold flex items-center justify-center mx-auto mb-4 text-sm">
+            #3
+          </div>
+          <img 
+            src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=300&q=80"
+            onerror="this.src='https://placehold.co/150x150/1E293B/FBBF24?text=Faizan+K'"
+            alt="Faizan Khan" 
+            class="w-20 h-20 rounded-full object-cover mx-auto border-2 border-amber-600 mb-4"
+          />
+          <h4 class="text-lg font-bold text-white">Faizan Khan</h4>
+          <p class="text-xs text-slate-400">Kolkata, West Bengal • Billionaire Club</p>
+          <div class="mt-4 py-2.5 px-4 rounded-xl bg-slate-900/90 border border-slate-700">
+            <span class="text-xs text-slate-400 block">Total Verified Earnings</span>
+            <span class="text-xl font-extrabold text-amber-300">₹14,20,000+</span>
+          </div>
+          <p class="text-xs text-slate-300 mt-4 italic">
+            "Zero prior experience in marketing. Within 30 days I crossed my first ₹1 Lakh milestone."
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION SECTION -->
+  <section id="faq" class="relative z-10 py-24 bg-midnight/60 border-t border-amber-500/15">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14 reveal">
+        <span class="text-xs font-bold uppercase tracking-[0.25em] text-amber-400">Got Questions?</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold mt-2">
+          Frequently Asked <span class="text-gold-gradient">Questions</span>
+        </h2>
+      </div>
+
+      <div class="space-y-4 reveal" id="faqContainer">
+        <!-- FAQ Item 1 -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-amber-500/20">
+          <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-white hover:text-amber-300 transition-colors">
+            <span>What exactly is Mind of Billionaire?</span>
+            <i class="fa-solid fa-plus text-amber-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
+            Mind of Billionaire is an EdTech and Digital Skill Learning Ecosystem founded by Mahidul Islam. We provide practical, high-income digital courses (Instagram Growth, Meta Ads, AI, Sales, Personal Branding) combined with a lucrative affiliate program where learners can earn up to 80% commission by promoting our courses.
+          </div>
+        </div>
+
+        <!-- FAQ Item 2 -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-amber-500/20">
+          <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-white hover:text-amber-300 transition-colors">
+            <span>Do I need prior experience or a laptop to start?</span>
+            <i class="fa-solid fa-plus text-amber-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
+            Not at all! Over 85% of our top earners started with zero prior experience using just their Android or iOS smartphone and an internet connection. Our step-by-step video training guides you from absolute scratch.
+          </div>
+        </div>
+
+        <!-- FAQ Item 3 -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-amber-500/20">
+          <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-white hover:text-amber-300 transition-colors">
+            <span>How and when do I receive my affiliate payouts?</span>
+            <i class="fa-solid fa-plus text-amber-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
+            We offer ultra-fast same-day payout processing! Once your KYC and bank details are verified inside your dashboard, your earned commissions are transferred directly to your Indian bank account via IMPS/NEFT.
+          </div>
+        </div>
+
+        <!-- FAQ Item 4 -->
+        <div class="glass-card rounded-2xl overflow-hidden border border-amber-500/20">
+          <button class="faq-btn w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-semibold text-white hover:text-amber-300 transition-colors">
+            <span>Is this a genuine skill-based platform?</span>
+            <i class="fa-solid fa-plus text-amber-400 transition-transform duration-300"></i>
+          </button>
+          <div class="faq-content hidden px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-slate-800/70 pt-3">
+            Yes, 100%. Mind of Billionaire operates strictly as a digital education and e-learning provider. You earn commissions solely when genuine course packages are purchased through your unique affiliate link—never from mere sign-ups or recruitment chains.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CALL TO ACTION BANNER -->
+  <section class="relative z-10 py-20">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 reveal">
+      <div class="relative rounded-3xl p-8 sm:p-14 text-center overflow-hidden border border-amber-400/40 bg-gradient-to-br from-blue-950 via-obsidian to-amber-950/50 shadow-2xl">
+        <div class="absolute -top-24 -right-24 w-72 h-72 bg-amber-500/20 rounded-full blur-3xl"></div>
+        <div class="relative z-10 space-y-6">
+          <span class="inline-block px-4 py-1.5 rounded-full bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold uppercase tracking-widest">
+            Limited Mentorship Slots Open
+          </span>
+          <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-white">
+            Ready to Rewrite Your <span class="text-gold-gradient">Financial Destiny?</span>
+          </h2>
+          <p class="text-slate-300 max-w-2xl mx-auto text-sm sm:text-base">
+            Join Mahidul Islam and 65,000+ action-takers inside Mind of Billionaire today. Start learning, start scaling, and build your digital empire.
+          </p>
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button onclick="openAuthModal('register')" class="btn-gold w-full sm:w-auto px-9 py-4 rounded-2xl text-base">
+              Create Your Affiliate Account
+            </button>
+            <a href="#packages" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass-card text-white font-semibold text-base hover:border-amber-400/50 transition-all">
+              Compare All Packages
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LUXURY FOOTER -->
+  <footer class="relative z-10 border-t border-amber-500/20 bg-obsidian pt-16 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-4 gap-10 pb-12 border-b border-slate-800/80">
+        <!-- Brand Info -->
+        <div class="md:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-400 to-amber-700 flex items-center justify-center text-obsidian">
+              <i class="fa-solid fa-crown text-lg"></i>
+            </div>
+            <span class="font-display font-bold text-xl text-gold-gradient">MIND OF BILLIONAIRE</span>
+          </div>
+          <p class="text-slate-400 text-sm max-w-md leading-relaxed">
+            Founded by Mahidul Islam, Mind of Billionaire is dedicated to democratizing high-income digital skills and creating self-made digital entrepreneurs across India.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#home" aria-label="Instagram" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-amber-400 hover:bg-amber-400 hover:text-obsidian transition-all">
+              <i class="fa-brands fa-instagram"></i>
+            </a>
+            <a href="#home" aria-label="YouTube" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-amber-400 hover:bg-amber-400 hover:text-obsidian transition-all">
+              <i class="fa-brands fa-youtube"></i>
+            </a>
+            <a href="#home" aria-label="Telegram" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-amber-400 hover:bg-amber-400 hover:text-obsidian transition-all">
+              <i class="fa-brands fa-telegram"></i>
+            </a>
+            <a href="#home" aria-label="LinkedIn" class="w-10 h-10 rounded-xl glass-card flex items-center justify-center text-amber-400 hover:bg-amber-400 hover:text-obsidian transition-all">
+              <i class="fa-brands fa-linkedin-in"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Platform</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><a href="#packages" class="hover:text-amber-400 transition-colors">Course Packages</a></li>
+            <li><a href="#calculator" class="hover:text-amber-400 transition-colors">Earnings Calculator</a></li>
+            <li><a href="#founder" class="hover:text-amber-400 transition-colors">About Mahidul Islam</a></li>
+            <li><a href="#leaderboard" class="hover:text-amber-400 transition-colors">Top Achievers</a></li>
+          </ul>
+        </div>
+
+        <!-- Legal & Support -->
+        <div>
+          <h4 class="font-bold text-white mb-4 text-sm uppercase tracking-wider">Support & Policy</h4>
+          <ul class="space-y-2.5 text-sm text-slate-400">
+            <li><button onclick="showToast('Support Desk: support@mindofbillionaire.in', 'info')" class="hover:text-amber-400 transition-colors">24/7 Affiliate Support</button></li>
+            <li><button onclick="showToast('100% Skill-Based EdTech Terms Applied', 'info')" class="hover:text-amber-400 transition-colors">Terms & Conditions</button></li>
+            <li><button onclick="showToast('Your data is protected under 256-bit SSL encryption.', 'info')" class="hover:text-amber-400 transition-colors">Privacy Policy</button></li>
+            <li><button onclick="showToast('7-Day Course Access Refund Guidelines Active', 'info')" class="hover:text-amber-400 transition-colors">Refund Policy</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Mind of Billionaire. Founded by <span class="text-amber-400 font-semibold">Mahidul Islam</span>. All Rights Reserved.</p>
+        <p>Earnings Disclaimer: Income depends on individual effort, skill implementation, and consistency.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE REGISTRATION / LOGIN MODAL -->
+  <div id="authModal" class="fixed inset-0 z-[90] hidden items-center justify-center p-4 bg-black/80 backdrop-blur-md">
+    <div class="relative w-full max-w-md glass-card rounded-3xl p-7 sm:p-8 border border-amber-400/40 shadow-2xl animate-float" style="animation: none;">
+      <!-- Close Button -->
+      <button onclick="closeAuthModal()" class="absolute top-5 right-5 w-9 h-9 rounded-full bg-slate-800/80 text-slate-300 hover:text-amber-400 flex items-center justify-center transition-colors">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <!-- Modal Header -->
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-amber-400 to-amber-700 text-obsidian flex items-center justify-center mx-auto mb-3 shadow-lg">
+          <i class="fa-solid fa-crown text-xl"></i>
+        </div>
+        <h3 class="font-display text-2xl font-bold text-white" id="modalTitle">Join Mind of Billionaire</h3>
+        <p class="text-xs text-slate-400 mt-1" id="modalSubtitle">Start your digital learning & affiliate journey</p>
+      </div>
+
+      <!-- Mode Switch Tabs -->
+      <div class="grid grid-cols-2 gap-2 p-1 rounded-xl bg-obsidian/90 border border-slate-800 mb-6">
+        <button type="button" id="tabRegister" onclick="switchAuthTab('register')" class="py-2 rounded-lg text-xs font-bold bg-amber-400 text-obsidian transition-all">
+          New Enrollment
+        </button>
+        <button type="button" id="tabLogin" onclick="switchAuthTab('login')" class="py-2 rounded-lg text-xs font-bold text-slate-400 hover:text-white transition-all">
+          Affiliate Login
+        </button>
+      </div>
+
+      <!-- Registration Form -->
+      <form id="registerForm" onsubmit="handleRegisterSubmit(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Full Name</label>
+          <input type="text" required placeholder="Enter your full name" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Email Address</label>
+          <input type="email" required placeholder="you@example.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">WhatsApp Number</label>
+            <input type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white" />
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-slate-300 mb-1">Sponsor Code (Opt)</label>
+            <input type="text" value="MAHIDUL01" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-amber-300 font-mono" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Select Course Package</label>
+          <select id="modalPackageSelect" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white">
+            <option value="Bronze Starter - ₹1,499">Bronze Starter — ₹1,499</option>
+            <option value="Silver Accelerator - ₹3,499">Silver Accelerator — ₹3,499</option>
+            <option value="Gold Empire - ₹6,999" selected>Gold Empire — ₹6,999 (Most Popular)</option>
+            <option value="Diamond Billionaire Club - ₹14,999">Diamond Billionaire Club — ₹14,999</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm mt-2">
+          Proceed to Instant Activation
+        </button>
+      </form>
+
+      <!-- Login Form -->
+      <form id="loginForm" onsubmit="handleLoginSubmit(event)" class="hidden space-y-4">
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Registered Email or Affiliate ID</label>
+          <input type="text" required placeholder="MOB-84920 or email@domain.com" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-medium text-slate-300 mb-1">Password</label>
+          <input type="password" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-obsidian/90 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white" />
+        </div>
+        <button type="submit" class="btn-gold w-full py-3.5 rounded-xl text-sm mt-2">
+          Access Billionaire Dashboard
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE JAVASCRIPT ENGINE -->
+  <script>
+    // ==========================================
+    // 1. CUSTOM TOAST NOTIFICATION SYSTEM (No alert)
+    // ==========================================
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      const toast = document.createElement('div');
+      const borderColor = type === 'success' ? 'border-amber-400' : 'border-blue-400';
+      const iconClass = type === 'success' ? 'fa-circle-check text-amber-400' : 'fa-circle-info text-blue-400';
+
+      toast.className = `pointer-events-auto glass-card border-l-4 ${borderColor} px-5 py-3.5 rounded-xl shadow-2xl flex items-center gap-3 text-sm text-white transform transition-all duration-300 translate-y-4 opacity-0 max-w-sm`;
+      toast.innerHTML = `
+        <i class="fa-solid ${iconClass} text-lg"></i>
+        <span>${message}</span>
+      `;
+      container.appendChild(toast);
+
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.remove(), 300);
+      }, 4200);
+    }
+
+    // ==========================================
+    // 2. NAVBAR SCROLL & MOBILE MENU TOGGLE
+    // ==========================================
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 30) {
+        navbar.classList.add('bg-obsidian/85', 'backdrop-blur-xl', 'border-amber-500/20', 'shadow-lg');
+      } else {
+        navbar.classList.remove('bg-obsidian/85', 'backdrop-blur-xl', 'border-amber-500/20', 'shadow-lg');
+      }
+    });
+
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // ==========================================
+    // 3. HERO PARTICLE & CONSTELLATION CANVAS
+    // ==========================================
+    const canvas = document.getElementById('heroCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let mouse = { x: null, y: null, radius: 140 };
+
+    function resizeCanvas() {
+      canvas.width = canvas.offsetWidth;
+      canvas.height = canvas.offsetHeight;
+      initParticles();
+    }
+
+    window.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      mouse.x = e.clientX - rect.left;
+      mouse.y = e.clientY - rect.top;
+    });
+
+    class Particle {
+      constructor() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2.2 + 0.8;
+        this.speedX = (Math.random() - 0.5) * 0.65;
+        this.speedY = (Math.random() - 0.5) * 0.65;
+        this.isGold = Math.random() > 0.35;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+
+        if (mouse.x && mouse.y) {
+          const dx = mouse.x - this.x;
+          const dy = mouse.y - this.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < mouse.radius) {
+            this.x -= dx * 0.015;
+            this.y -= dy * 0.015;
+          }
+        }
+      }
+      draw() {
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.isGold ? 'rgba(251, 191, 36, 0.75)' : 'rgba(59, 130, 246, 0.65)';
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      const count = Math.min(Math.floor((canvas.width * canvas.height) / 14000), 85);
+      for (let i = 0; i < count; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = 0; i < particles.length; i++) {
+        particles[i].update();
+        particles[i].draw();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const dx = particles[i].x - particles[j].x;
+          const dy = particles[i].y - particles[j].y;
+          const distance = Math.sqrt(dx * dx + dy * dy);
+          if (distance < 125) {
+            ctx.beginPath();
+            ctx.strokeStyle = `rgba(245, 158, 11, ${0.18 * (1 - distance / 125)})`;
+            ctx.lineWidth = 0.8;
+            ctx.moveTo(particles[i].x, particles[i].y);
+            ctx.lineTo(particles[j].x, particles[j].y);
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(animateParticles);
+    }
+
+    window.addEventListener('resize', resizeCanvas);
+    window.addEventListener('load', () => {
+      resizeCanvas();
+      animateParticles();
+    });
+
+    // ==========================================
+    // 4. LIVE PAYOUT TICKER ROTATION
+    // ==========================================
+    const payouts = [
+      { initials: 'AS', name: 'Aarav Sharma (Delhi)', pkg: 'Diamond Club Commission', amount: '+₹12,000' },
+      { initials: 'NM', name: 'Neha Mishra (Lucknow)', pkg: 'Gold Empire Commission', amount: '+₹5,200' },
+      { initials: 'RK', name: 'Rahul Kumar (Patna)', pkg: 'Billionaire Passive Bonus', amount: '+₹3,000' },
+      { initials: 'SA', name: 'Sana Ansari (Kolkata)', pkg: 'Diamond Club Commission', amount: '+₹12,000' },
+      { initials: 'VP', name: 'Vikram Patel (Ahmedabad)', pkg: 'Silver Accelerator Sale', amount: '+₹2,500' }
+    ];
+    let payoutIdx = 0;
+    setInterval(() => {
+      payoutIdx = (payoutIdx + 1) % payouts.length;
+      const item = payouts[payoutIdx];
+      document.getElementById('tickerAvatar').textContent = item.initials;
+      document.getElementById('tickerName').textContent = item.name;
+      document.getElementById('tickerPackage').textContent = item.pkg;
+      document.getElementById('tickerAmount').textContent = item.amount;
+    }, 3600);
+
+    // ==========================================
+    // 5. SCROLL REVEAL & ANIMATED STATS COUNTERS
+    // ==========================================
+    const revealElements = document.querySelectorAll('.reveal');
+    const counters = document.querySelectorAll('.counter');
+    let countersStarted = false;
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          if (entry.target.querySelector('.counter') && !countersStarted) {
+            startCounters();
+            countersStarted = true;
+          }
+        }
+      });
+    }, { threshold: 0.15 });
+
+    revealElements.forEach(el => observer.observe(el));
+
+    function startCounters() {
+      counters.forEach(counter => {
+        const target = +counter.getAttribute('data-target');
+        const duration = 1800;
+        const stepTime = 25;
+        const steps = duration / stepTime;
+        const increment = target / steps;
+        let current = 0;
+
+        const timer = setInterval(() => {
+          current += increment;
+          if (current >= target) {
+            counter.textContent = target.toLocaleString('en-IN');
+            clearInterval(timer);
+          } else {
+            counter.textContent = Math.floor(current).toLocaleString('en-IN');
+          }
+        }, stepTime);
+      });
+    }
+
+    // ==========================================
+    // 6. INTERACTIVE EARNINGS CALCULATOR
+    // ==========================================
+    let currentDirectRate = 5200;
+    let currentPassiveRate = 700;
+
+    const salesSlider = document.getElementById('salesSlider');
+    const teamSlider = document.getElementById('teamSlider');
+    const salesCountDisplay = document.getElementById('salesCountDisplay');
+    const teamCountDisplay = document.getElementById('teamCountDisplay');
+    const weeklyIncomeResult = document.getElementById('weeklyIncomeResult');
+    const monthlyIncomeResult = document.getElementById('monthlyIncomeResult');
+    const yearlyIncomeResult = document.getElementById('yearlyIncomeResult');
+    const tierButtons = document.querySelectorAll('.calc-tier-btn');
+
+    function updateCalculator() {
+      const weeklySales = parseInt(salesSlider.value, 10);
+      const weeklyTeamSales = parseInt(teamSlider.value, 10);
+
+      salesCountDisplay.textContent = `${weeklySales} Sale${weeklySales > 1 ? 's' : ''} / Week`;
+      teamCountDisplay.textContent = `${weeklyTeamSales} Team Sale${weeklyTeamSales !== 1 ? 's' : ''} / Week`;
+
+      const weeklyTotal = (weeklySales * currentDirectRate) + (weeklyTeamSales * currentPassiveRate);
+      const monthlyTotal = weeklyTotal * 4;
+      const yearlyTotal = monthlyTotal * 12;
+
+      weeklyIncomeResult.textContent = '₹' + weeklyTotal.toLocaleString('en-IN');
+      monthlyIncomeResult.textContent = '₹' + monthlyTotal.toLocaleString('en-IN');
+      yearlyIncomeResult.textContent = '₹' + yearlyTotal.toLocaleString('en-IN');
+    }
+
+    tierButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tierButtons.forEach(b => {
+          b.classList.remove('active', 'border-2', 'border-amber-400', 'bg-amber-500/20', 'text-amber-300', 'font-bold');
+          b.classList.add('border', 'border-slate-700', 'bg-slate-900/70', 'text-slate-300');
+        });
+        btn.classList.add('active', 'border-2', 'border-amber-400', 'bg-amber-500/20', 'text-amber-300', 'font-bold');
+        btn.classList.remove('border-slate-700', 'bg-slate-900/70', 'text-slate-300');
+
+        currentDirectRate = parseInt(btn.getAttribute('data-direct'), 10);
+        currentPassiveRate = parseInt(btn.getAttribute('data-passive'), 10);
+        updateCalculator();
+      });
+    });
+
+    salesSlider.addEventListener('input', updateCalculator);
+    teamSlider.addEventListener('input', updateCalculator);
+    updateCalculator();
+
+    // ==========================================
+    // 7. FAQ ACCORDION INTERACTION
+    // ==========================================
+    document.querySelectorAll('.faq-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const content = button.nextElementSibling;
+        const icon = button.querySelector('i');
+        const isOpen = !content.classList.contains('hidden');
+
+        document.querySelectorAll('.faq-content').forEach(c => c.classList.add('hidden'));
+        document.querySelectorAll('.faq-btn i').forEach(i => i.classList.remove('rotate-45'));
+
+        if (!isOpen) {
+          content.classList.remove('hidden');
+          icon.classList.add('rotate-45');
+        }
+      });
+    });
+
+    // ==========================================
+    // 8. REGISTRATION / LOGIN MODAL LOGIC
+    // ==========================================
+    const authModal = document.getElementById('authModal');
+    const registerForm = document.getElementById('registerForm');
+    const loginForm = document.getElementById('loginForm');
+    const tabRegister = document.getElementById('tabRegister');
+    const tabLogin = document.getElementById('tabLogin');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalPackageSelect = document.getElementById('modalPackageSelect');
+
+    function openAuthModal(mode = 'register') {
+      authModal.classList.remove('hidden');
+      authModal.classList.add('flex');
+      switchAuthTab(mode);
+    }
+
+    function closeAuthModal() {
+      authModal.classList.add('hidden');
+      authModal.classList.remove('flex');
+    }
+
+    function switchAuthTab(mode) {
+      if (mode === 'register') {
+        registerForm.classList.remove('hidden');
+        loginForm.classList.add('hidden');
+        tabRegister.classList.add('bg-amber-400', 'text-obsidian');
+        tabRegister.classList.remove('text-slate-400');
+        tabLogin.classList.remove('bg-amber-400', 'text-obsidian');
+        tabLogin.classList.add('text-slate-400');
+        modalTitle.textContent = 'Join Mind of Billionaire';
+        modalSubtitle.textContent = 'Enroll now & unlock your affiliate partner dashboard';
+      } else {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        tabLogin.classList.add('bg-amber-400', 'text-obsidian');
+        tabLogin.classList.remove('text-slate-400');
+        tabRegister.classList.remove('bg-amber-400', 'text-obsidian');
+        tabRegister.classList.add('text-slate-400');
+        modalTitle.textContent = 'Welcome Back, Achiever';
+        modalSubtitle.textContent = 'Sign in to access your courses & affiliate wallet';
+      }
+    }
+
+    function selectPackage(pkgName, price) {
+      openAuthModal('register');
+      for (let i = 0; i < modalPackageSelect.options.length; i++) {
+        if (modalPackageSelect.options[i].value.includes(pkgName)) {
+          modalPackageSelect.selectedIndex = i;
+          break;
+        }
+      }
+      showToast(`Selected ${pkgName} (₹${price.toLocaleString('en-IN')})`, 'info');
+    }
+
+    function handleRegisterSubmit(e) {
+      e.preventDefault();
+      const chosen = modalPackageSelect.value;
+      closeAuthModal();
+      showToast(`Enrollment initiated for ${chosen}! Redirecting to secure payment gateway...`, 'success');
+    }
+
+    function handleLoginSubmit(e) {
+      e.preventDefault();
+      closeAuthModal();
+      showToast('Authenticated! Loading your Mind of Billionaire Dashboard...', 'success');
+    }
+
+    // Close modal when clicking backdrop
+    authModal.addEventListener('click', (e) => {
+      if (e.target === authModal) closeAuthModal();
+    });
+  </script>
+</body>
+</html>
